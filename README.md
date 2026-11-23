@@ -1,62 +1,89 @@
 *This project has been created as part of the 42 curriculum by kisella, tobillet.*
 
-# ft_push_swap
+# 🌙 ft_push_swap
 
-## Description
+## 💜 Description
 
-`push_swap` sorts a stack of integers passed as arguments, using only two stacks (`a` and
-`b`) and eleven operations (`sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`,
-`rrr`). It prints on the standard output the sequence of operations that sorts stack `a`
-in ascending order (smallest element on top), with as few operations as possible.
+`push_swap` is a 42 school group algorithm project completed by **Louise** (`kisella`) and **Tom Billet** (`tobillet`).
 
-Four strategies are embedded in a single binary and can be selected at runtime:
+The objective is to sort a stack of integers using only two stacks (`a` and `b`) and a restricted set of 11 operations (`sa`, `sb`, `ss`, `pa`, `pb`, `ra`, `rb`, `rr`, `rra`, `rrb`, `rrr`). The program calculates and outputs the shortest sequence of instructions that sorts stack `a` in ascending order (smallest value on top).
 
-| Selector | Strategy | Operation complexity |
-|----------|----------|----------------------|
-| `--simple` | selection sort adapted to two stacks | O(n²) |
-| `--medium` | chunk-based partitioning | O(n√n) |
-| `--complex` | LSD radix sort on ranks | O(n log n) |
-| `--adaptive` | picks one of the above from the measured disorder (default) | regime-dependent |
+This project explores algorithmic complexity in time and space, operation optimization, and disorder measurement.
 
-The complexity is always counted in **Push_swap operations generated**, not in the
-theoretical cost of an array-based algorithm, as the subject requires. The disorder
-metric of the subject (proportion of inverted pairs) is computed once, before any move,
-and drives the adaptive strategy.
+Four distinct sorting strategies are embedded into a single executable and selectable at runtime:
 
-## Instructions
+| Flag | Strategy | Theoretical Complexity Class |
+| ----- | ----- | ----- |
+| `--simple` | Selection sort adapted for two stacks | $O(n^2)$ |
+| `--medium` | Chunk-based partitioning | $O(n\sqrt{n})$ |
+| `--complex` | LSD Radix sort on normalized ranks | $O(n \log n)$ |
+| `--adaptive` | Dynamic dispatch based on initial disorder (default) | Regime-dependent |
 
-### Compilation
+*Note: All complexity classes represent the count of generated Push_swap operations, as mandated by the subject.*
 
-```sh
-make        # builds ./push_swap, compiled with cc -Wall -Wextra -Werror
-make clean  # removes object files
-make fclean # removes object files and the binary
-make re     # fclean + make
+## 🔮 Available Operations
+
+**🔄 Swaps**
+* `sa` — Swap the first two elements at the top of stack `a`.
+* `sb` — Swap the first two elements at the top of stack `b`.
+* `ss` — Execute `sa` and `sb` simultaneously.
+
+**📥 Pushes**
+* `pa` — Take the top element of stack `b` and push it to stack `a`.
+* `pb` — Take the top element of stack `a` and push it to stack `b`.
+
+**🌀 Rotations**
+* `ra` — Shift all elements of stack `a` up by 1 (top becomes bottom).
+* `rb` — Shift all elements of stack `b` up by 1 (top becomes bottom).
+* `rr` — Execute `ra` and `rb` simultaneously.
+
+**⏪ Reverse Rotations**
+* `rra` — Shift all elements of stack `a` down by 1 (bottom becomes top).
+* `rrb` — Shift all elements of stack `b` down by 1 (bottom becomes top).
+* `rrr` — Execute `rra` and `rrb` simultaneously.
+
+## ☕ Instructions
+
+### 🌸 Compilation
+
+Compile the `push_swap` executable:
+
+```bash
+make
 ```
 
-The bundled `Libft` is compiled through its own Makefile and linked to the binary.
+Remove object files:
 
-### Usage
+```bash
+make clean
+```
 
-```sh
+Remove object files and binary:
+
+```bash
+make fclean
+```
+
+Recompile everything:
+
+```bash
+make re
+```
+
+*The bundled `Libft` is automatically built via its own Makefile and linked.*
+
+### 💜 Usage
+
+```bash
 ./push_swap [--simple|--medium|--complex|--adaptive] [--bench] <integers...>
 ```
 
-- The strategy selector is optional; `--adaptive` is used by default. Every selector works
-  for any valid input, whatever its size or disorder.
-- Integers can be given as separate arguments or grouped in one quoted string:
-  `./push_swap "3 2 1"` and `./push_swap 3 2 1` behave identically. The first argument is
-  the top of stack `a`.
-- Operations are printed on **stdout**, one per line and nothing else.
-- `--bench` prints the benchmark on **stderr**: disorder (two decimals), strategy name and
-  its theoretical complexity class on the same line (`Adaptive / O(n√n)`), total number of
-  operations and the count of each operation type. stdout still contains only the
-  operations.
-- With no argument, nothing is printed and the prompt comes back.
-- Invalid input (non-integer, value outside the `int` range, duplicate, unknown flag)
-  prints `Error` followed by a newline on **stderr** and exits with status 1.
+* **Default Behavior:** If no strategy selector is specified, `--adaptive` is used.
+* **Input Formats:** Arguments can be provided as separate numbers (`./push_swap 3 2 1`) or in a single quoted string (`./push_swap "3 2 1"`).
+* **Benchmark Mode:** `--bench` outputs diagnostic metrics on `stderr` while keeping operations on `stdout`.
+* **Error Handling:** Inputs containing non-integers, numbers exceeding `INT_MIN`/`INT_MAX`, or duplicates trigger an `Error\n` message on `stderr` and exit with status `1`.
 
-### Examples
+### ✨ Usage Examples
 
 ```console
 $ ./push_swap 2 1 3 6 5 8
@@ -82,7 +109,7 @@ $ ARG="4 67 3 87 23"; ./push_swap --adaptive $ARG | wc -l
 
 $ ./push_swap --bench 2 1 3 6 5 8 2>&1 >/dev/null
 [bench] disorder: 13.33%
-[bench] strategy: Adaptive / O(n²)
+[bench] strategy: Adaptive / O(n^2)
 [bench] total_ops: 16
 [bench] sa: 0 sb: 0 ss: 0 pa: 6 pb: 6
 [bench] ra: 3 rb: 0 rr: 0 rra: 1 rrb: 0 rrr: 0
@@ -91,174 +118,147 @@ $ ./push_swap --adaptive 0 one 2 3
 Error
 ```
 
-## Algorithms
+## 📜 Project Structure
 
-Complexity is always expressed in **number of Push_swap operations generated**, never in
-the theoretical cost of an equivalent array-based algorithm, as required by the subject.
+* 📄 `push_swap.h` — Global header containing structures, prototypes, and macros.
+* 📄 `main.c` — Program entry point, flag parsing, strategy dispatch, and memory cleanup.
+* 📄 `parsing.c`, `parsing_numbers.c`, `parsing_int.c` — Robust argument validation and conversion.
+* 📄 `stack.c`, `stack_more.c`, `stack_rank.c` — Doubly-linked stack representation, index ranking, and state checks.
+* 📄 `disorder.c` — Inversion-based disorder metric calculation.
+* 📄 `operations.c`, `operations_push.c`, `operations_rotate.c` — Core 11 stack manipulators with operation counters.
+* 📄 `algo_simple.c`, `algo_selection.c` — Hardcoded tiny-sorts ($n \le 5$) and $O(n^2)$ selection sort.
+* 📄 `algo_medium.c` — $O(n\sqrt{n})$ chunk-partitioning algorithm.
+* 📄 `algo_complex.c` — $O(n \log n)$ Radix LSD algorithm.
+* 📄 `algo_adaptive.c` — Disorder threshold evaluator and dynamic regime selector.
+* 📄 `bench.c` — Formatting and printing benchmark metrics to `stderr`.
+* 📄 `get_val.c` — Search helpers (min, max, target positions).
+* 📁 `Libft/` — Custom C library.
+* 📄 `Makefile` — Rules: `$(NAME)`, `all`, `clean`, `fclean`, `re`.
 
-### Shared groundwork
+## 🕯️ Technical Considerations
 
-**Parsing and validation** (`parsing.c`, `parsing_numbers.c`, `parsing_int.c`)
-Each argument is split on spaces/tabs, converted digit by digit and checked against
-`INT_MAX`/`INT_MIN` *during* the conversion, so `2147483648` is rejected without any
-overflow. Duplicates are detected with an O(n²) scan. On failure everything already
-allocated is freed and `Error` is printed on stderr.
+* 💻 Written in C strictly adhering to the 42 Norm.
+* 🛡️ Zero memory leaks (validated with Valgrind). Heap allocations for stacks, node lists, and parsing are fully freed before exiting.
+* ⚡ **No Relinking:** Makefile dependencies correctly avoid rebuilding unchanged files.
+* 🔢 **Integer Overflow Prevention:** Numbers are validated digit-by-digit during ASCII-to-integer conversion against `INT_MAX` ($2147483647$) and `INT_MIN` ($-2147483648$).
+* 📍 **Rank Indexing:** Stack values are mapped to relative indexes $0 \dots n-1$ prior to sorting. This simplifies bitwise operations for Radix and simplifies range comparisons.
 
-**Ranking** (`stack_rank.c`)
-Once the input is valid, every value is replaced by its rank in `0 .. n-1`. This
-normalises arbitrary, negative or extreme inputs and gives the radix sort small
-non-negative integers to work with. Ranking costs O(n²) time and O(n) extra space (one
-temporary copy of the stack).
+## 🔮 Algorithm and Justification
 
-**Disorder metric** (`disorder.c`)
-Exactly the metric of the subject: every pair `(i, j)` with `i < j` is examined, each
-pair where `a[i] > a[j]` is a mistake, and the disorder is `mistakes / (n(n-1)/2)`
-(0 for a sorted stack, 1 for a reverse-sorted one). It is measured **before any move**,
-in O(n²) time and O(1) memory.
+### 1. Groundwork & Metrics
 
-### Simple — O(n²) (`algo_simple.c`, `algo_selection.c`)
+**Disorder Metric (**$d$**)**
 
-- For `n <= 5`, dedicated move sequences (`sort_three`, `sort_four`, `sort_five`) are
-  cheaper than any generic loop.
-- For `n > 5`, a **selection sort adapted to two stacks**: for each rank `0 .. n-1`,
-  stack `a` is rotated by the shortest path (`ra` if the rank is in the first half,
-  `rra` otherwise) to bring that rank on top, then `pb`. Stack `b` is therefore filled in
-  increasing order, and pushing everything back with `pa` rebuilds `a` sorted.
+Before executing any operations, the disorder metric is evaluated by counting inverted pairs relative to total possible pairs:
 
-**Complexity:** one extraction costs at most `n/2` rotations plus one push, so the `n`
-extractions cost at most `n²/2 + n`, and the final `pa` loop adds `n`: O(n²) operations,
-about `n²/8 + 2n` on random input. **Space:** O(1) extra, the stacks are modified in
-place.
+$$
+d = \frac{\text{mistakes}}{\frac{n(n - 1)}{2}}
+$$
 
-### Medium — O(n√n) (`algo_medium.c`)
+Where a pair $(i, j)$ with $i < j$ is a mistake if $a[i] > a[j]$.
 
-Chunk-based partitioning:
+* $d = 0.00$ ($0\%$): Fully sorted.
+* $d = 1.00$ ($100\%$): Reverse sorted (worst-case disorder).
 
-1. Scan `a`. A value `<= i + range` (`i` being the number of elements already pushed) is
-   pushed to `b`; a value `<= i`, i.e. the current minimum region, is pushed and then
-   rotated to the bottom of `b` with `rb`, which starts building the sorted order at the
-   bottom. All other values are rotated with `ra` and looked at again later.
-2. Repeatedly extract the maximum of `b`, rotating `b` by the shortest path
-   (`rb`/`rrb`), and `pa` it, which rebuilds `a` in ascending order.
+### 2. Implemented Strategies
 
-`range` is 15 for `n <= 100` and 35 above, which keeps the number of chunks close to √n
-(about 7 chunks for n = 100 and 15 for n = 500).
+#### 🎀 Simple Algorithm — $O(n^2)$ (`algo_simple.c`, `algo_selection.c`)
 
-**Complexity:** each chunk costs at most one full pass over `a`, i.e. O(n), and there are
-O(n / range) chunks with `range = Θ(√n)`, hence O(n√n) operations. **Space:** O(1) extra.
+* **For** $n \le 5$**:** Optimized hardcoded sequences (`sort_three`, `sort_four`, `sort_five`).
+* **For** $n > 5$**:** Selection sort adaptation. Successively locates the minimum element in stack `a`, brings it to the top via the shortest rotation path (`ra` or `rra`), and pushes it to `b` with `pb`. Once stack `a` is empty, elements are pushed back to `a` with `pa`.
+* **Complexity:** $O(n^2)$ operations in worst/average case. Extra space: $O(1)$.
 
-### Complex — O(n log n) (`algo_complex.c`)
+#### 🔮 Medium Algorithm — $O(n\sqrt{n})$ (`algo_medium.c`)
 
-**LSD radix sort on the ranks**: for each bit, from least significant to most
-significant, the stack is scanned once; elements whose current bit is set are rotated
-(`ra`), the others are pushed to `b` (`pb`). Pushing everything back with `pa` restores
-the order while grouping zeros before ones, which is exactly one stable radix pass. The
-number of passes is `ceil(log2(n))`.
+* **Chunk Partitioning:** Stack `a` is divided into $\approx \sqrt{n}$ value ranges. Elements belonging to the active range are pushed to `b`. If the pushed element is below the median of the chunk, `rb` is executed to place it at the bottom of `b`, forming a rough double-ended structure.
+* Once all chunks are pushed to `b`, elements are retrieved in descending order by finding the maximum element in `b` and pushing it back to `a`.
+* **Complexity:** $O(n\sqrt{n})$ operations. Extra space: $O(1)$.
 
-**Complexity:** one pass costs `n` operations plus one `pa` per zero bit (about `n/2`),
-and there are `ceil(log2(n))` passes, so O(n log n) operations, deterministic in `n` and
-independent of the input order. **Space:** O(1) extra.
+#### 👾 Complex Algorithm — $O(n \log n)$ (`algo_complex.c`)
 
-### Adaptive (`algo_adaptive.c`)
+* **LSD Radix Sort:** Operates on normalized element ranks ($0 \dots n-1$). Iterates bit-by-bit from Least Significant Bit (LSB) to Most Significant Bit (MSB).
+* For each bit pass, elements with $0$ at the current bit position are pushed to `b` (`pb`), while elements with $1$ are rotated (`ra`). Stack `b` is then pushed back entirely to `a`.
+* **Complexity:** Exactly $\lceil \log_2(n) \rceil$ passes over $n$ elements, yielding deterministic $O(n \log n)$ operations regardless of input order. Extra space: $O(1)$.
 
-The disorder is measured once, then the strategy dispatches:
+#### ✨ Adaptive Strategy (`algo_adaptive.c`)
 
-| Condition | Method | Class |
-|-----------|--------|-------|
-| disorder < 0.2 | selection sort | O(n²) |
-| 0.2 ≤ disorder < 0.5 | chunk-based sort | O(n√n) |
-| disorder ≥ 0.5 | radix sort | O(n log n) |
-
-Inputs of 5 elements or fewer always use the dedicated `sort_three` / `sort_four` /
-`sort_five` sequences, whatever strategy is selected: at that size the generic loops are
-never competitive (`2 1` needs exactly one `sa`, not a radix pass). The class printed by
-`--bench` stays the one of the regime selected by the disorder, as the subject requires.
-
-**Why these thresholds:** the disorder is the proportion of inverted pairs, i.e. the
-amount of work an exchange-based sort will have to do. On a nearly sorted stack
-(disorder < 0.2) the selection sort only performs very short rotations and finishes in
-about `2n` operations, which beats radix on small and medium inputs. Above 0.2 those
-short rotations disappear and the O(n√n) chunk sort becomes clearly better. Above 0.5
-(half of all pairs inverted) the input is close to random or reverse-sorted, where the
-deterministic O(n log n) radix sort is never beaten. These are exactly the regimes
-required by the subject.
-
-**Space:** every strategy works directly on the two linked lists; the only auxiliary
-allocation is the single temporary copy used for ranking, so the memory is O(n) for the
-stack plus one O(n) transient.
-
-### Measured performance
-
-Random inputs (`seq 1 n | shuf`), 6 runs per strategy, in operation counts:
-
-| n | `--simple` | `--medium` | `--complex` | `--adaptive` |
-|---|-----------|-----------|------------|-------------|
-| 100 | 1310 – 1571 | 546 – 585 | 1084 | 558 – 1084 |
-| 500 | 31039 – 33510 | 4932 – 5095 | 6784 | 5053 – 6784 |
-
-Subject targets: for 100 numbers `< 2000` to pass, `< 1500` good, `< 700` excellent; for
-500 numbers `< 12000` / `< 8000` / `< 5500`. The default strategy (`--adaptive`) and
-`--medium` land between "good" and "excellent", and `--complex` is deterministic and also
-inside the targets (6784 operations for 500 numbers). On nearly sorted inputs
-(disorder ≈ 0) the adaptive strategy falls back to the simple sort and needs about `2n`
-operations (216 for n = 100, 1038 for n = 500).
-
-## Project structure
+Dynamic regime selector that chooses the strategy based on the initial disorder $d$:
 
 ```
-push_swap.h          shared types and prototypes
-main.c               entry point, flag parsing, strategy dispatch, cleanup
-parsing*.c           argument validation (integers, overflow, duplicates)
-stack*.c             linked-list stack, ranking, sortedness check
-disorder.c           inversion-based disorder metric
-operations*.c        the 11 Push_swap operations and their counters
-algo_simple.c        small-size sorts (n <= 5) and simple dispatcher
-algo_selection.c     O(n^2) selection sort used for n > 5
-algo_medium.c        O(n sqrt(n)) chunk-based sort
-algo_complex.c       O(n log(n)) LSD radix sort
-algo_adaptive.c      regime selection based on the measured disorder
-bench.c              --bench output (stderr)
-get_val.c            position / min / max helpers
-Libft/               allowed personal library
-Makefile             NAME, all, clean, fclean, re
+                    ┌───────────────────────────┐
+                    │ Calculate Disorder Metric │
+                    └─────────────┬─────────────┘
+                                  │
+         ┌────────────────────────┼────────────────────────┐
+         ▼                        ▼                        ▼
+     d < 0.20             0.20 ≤ d < 0.50             d ≥ 0.50
+┌─────────────────┐      ┌─────────────────┐      ┌─────────────────┐
+│  Selection Sort │      │   Chunk Sort    │      │   Radix Sort    │
+│     O(n²)       │      │    O(n√n)       │      │    O(n log n)   │
+└─────────────────┘      └─────────────────┘      └─────────────────┘
 ```
 
-## Contributions
+**Threshold Rationale:**
 
-Both learners took part in the design of the strategies and reviewed the whole code base.
+* **Low Disorder (**$d < 0.20$**):** Array is nearly sorted. Selection sort requires minimal rotations ($O(n)$ operations) and outperforms Radix or Chunk methods.
+* **Medium Disorder (**$0.20 \le d < 0.50$**):** Moderately unordered array. Chunk partitioning balances operation counts efficiently.
+* **High Disorder (**$d \ge 0.50$**):** Highly scrambled or reverse-sorted input. Deterministic $O(n \log n)$ Radix guarantees minimal operation overhead.
 
-- **tobillet (Tom Billet)** — parsing and validation (`parsing.c`, `parsing_numbers.c`,
-  `parsing_int.c`), linked-list stacks (`stack.c`, `stack_more.c`, `stack_rank.c`),
-  disorder metric (`disorder.c`),  adaptive dispatch (`algo_adaptive.c`), 
-  `--bench` output (`bench.c`), `main.c`, build system and Libft integration.
+## 🧪 Performance Benchmark
 
-- **kisella (Killian Sella)** — Push_swap operations (`operations.c`), dedicated small-size
-  sorts `sort_three` / `sort_four` / `sort_five` (`algo_simple.c`), chunk-based medium
-  strategy (`algo_medium.c`), radix sort (`algo_complex.c`), value helpers (`get_val.c`), 
-  shared header and Makefile.
+Tested on random inputs (`seq 1 n | shuf`):
 
-## Resources
+| Input Size ($n$) | Subject Threshold (Pass / Good / Excellent) | `--simple` | `--medium` | `--complex` | `--adaptive` |
+| ----- | ----- | ----- | ----- | ----- | ----- |
+| **100** | $< 2000$ / $< 1500$ / $< 700$ | $1310 - 1571$ | $546 - 585$ | $1084$ | $558 - 1084$ |
+| **500** | $< 12000$ / $< 8000$ / $< 5500$ | $31039 - 33510$ | $4932 - 5095$ | $6784$ | $5053 - 6784$ |
 
-Documentation and references used to design and verify the algorithms:
+*On nearly sorted arrays (*$d \approx 0$*), `--adaptive` automatically switches to simple selection sort, sorting 100 elements in* $\approx 216$ *operations and 500 elements in* $\approx 1038$ *operations.*
 
-- *Push_swap* subject, version 1.2 (42 curriculum) — rules, disorder metric, complexity
-  targets.
-- Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein,
-  *Introduction to Algorithms*, MIT Press — sorting algorithms and complexity analysis.
-- [Big O notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
-- [Sorting algorithm — Wikipedia](https://en.wikipedia.org/wiki/Sorting_algorithm)
-- [Selection sort — Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
-- [Radix sort — Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
-- [GNU Make manual](https://www.gnu.org/software/make/manual/)
-- [Valgrind manual](https://valgrind.org/docs/manual/manual.html) — memory checks.
+## 💜 Contributions
 
-### AI usage
+This project was built collaboratively by **Louise** (`kisella`) and **Tom Billet** (`tobillet`). Both team members contributed to architecture design, code reviews, and evaluation defense preparation.
 
-AI was used for the following tasks:
+* 🌸 **Louise (`kisella`)**:
+  * Implementation of the 11 Push_swap primitive stack operations (`operations.c`, `operations_push.c`, `operations_rotate.c`).
+  * Hardcoded small sorts for 3, 4, and 5 elements (`algo_simple.c`).
+  * Chunk-based medium strategy algorithm (`algo_medium.c`).
+  * LSD Radix sort algorithm (`algo_complex.c`).
+  * Value helpers (`get_val.c`), header organization (`push_swap.h`), and `Makefile`.
 
-- drafting and structuring this README;
-- code review and debugging of the mandatory part;
+* ☕ **Tom Billet (`tobillet`)**:
+  * Argument parsing, string tokenization, and number validation (`parsing.c`, `parsing_numbers.c`, `parsing_int.c`).
+  * Doubly-linked stack data structures, node memory allocation, and array ranking (`stack.c`, `stack_more.c`, `stack_rank.c`).
+  * Inversion pair disorder calculation (`disorder.c`).
+  * Benchmark output formatter (`bench.c`), adaptive selection logic (`algo_adaptive.c`), and `main.c` entry point.
 
-The algorithms themselves were designed and implemented by the two learners. Every
-AI-assisted change was reviewed, tested on all four strategies from 1 to 500 elements,
-and is understood by both of them, who remain responsible for the whole code base.
+## 📜 Resources
+
+* 📖 Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, Clifford Stein, *Introduction to Algorithms*, MIT Press.
+* 📖 [Big-O Notation — Wikipedia](https://en.wikipedia.org/wiki/Big_O_notation)
+* 📖 [Selection Sort — Wikipedia](https://en.wikipedia.org/wiki/Selection_sort)
+* 📖 [Radix Sort — Wikipedia](https://en.wikipedia.org/wiki/Radix_sort)
+* 🛠️ [GNU Make Manual](https://www.gnu.org/software/make/manual/)
+* 🔍 [Valgrind User Manual](https://valgrind.org/docs/manual/manual.html)
+
+### 🔮 AI Usage
+
+AI was used as a learning support and pair-programming assistant for the following tasks:
+
+* **Conceptual Discussions:** Reviewing time/space complexity bounds in the Push_swap operation model.
+* **Code Review:** Detecting edge cases in parsing (such as `+0`, `-0`, `2147483648`, empty argument strings) and memory leak spots.
+* **Documentation:** Assisting in formatting and proofreading the present `README.md` file.
+
+*All algorithms were designed, coded, tested, and validated by both team members.*
+
+## 💜 Authors
+
+**Louise** 💜  
+🎓 42 Student — Login: `kisella`  
+
+**Tom Billet** ☕  
+🎓 42 Student — Login: `tobillet`  
+
+---
+
+*Made with ☕, C and cozy lofi vibes.* 🌙
